@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e33">
+  <title>SignalDesk | Fleet overview</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbol-store" aria-hidden="true"><defs>
+    <symbol id="i-wave" viewBox="0 0 32 32"><path d="M3 18h5l4-9 5 16 4-15 3 8h5"/></symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 9a2 2 0 0 0 1.6 3h12.8a2 2 0 0 0 1.6-3l-6-9V3M8 14h8"/></symbol>
+    <symbol id="i-results" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-5m5 5V7m5 9v-8"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="7.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="7.5" rx="2"/><path d="M7 6.8h.2M7 17.2h.2M11 6.8h6M11 17.2h6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="m5 19 14-14"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 14 3-8 2 2h3"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 4 16 4 16 0v-6M4 11.5v6c0 4 16 4 16 0v-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="SignalDesk overview"><span class="brand-icon"><svg class="icon big"><use href="#i-wave"/></svg></span><span>SignalDesk</span></a>
+    <span class="brand-sub">AIOps incident classifier</span>
+    <nav aria-label="Main navigation">
+      <a href="#overview" data-view="overview"><svg class="icon"><use href="#i-overview"/></svg><span>Fleet overview</span></a>
+      <a href="#explorer" data-view="explorer"><svg class="icon"><use href="#i-rows"/></svg><span>Observation explorer</span></a>
+      <a href="#lab" data-view="lab"><svg class="icon"><use href="#i-lab"/></svg><span>Incident lab</span></a>
+      <a href="#results" data-view="results"><svg class="icon"><use href="#i-results"/></svg><span>Model results</span></a>
+    </nav>
+    <div class="side-source"><span class="source-dot"></span><div><strong>Synthetic dataset</strong><span>Enterprise AIOps · Sep 2026</span></div></div>
+  </aside>
+  <main id="content" tabindex="-1">
+    <div class="topline"><span><svg class="icon"><use href="#i-data"/></svg> Enterprise AIOps dataset</span><span><svg class="icon"><use href="#i-clock"/></svg> UTC</span></div>
+    <div id="notice" role="status">Opening the project…</div>
+    <section id="overview" class="view" hidden>
+      <header class="page-head"><div><h1>Fleet overview</h1><p>Explore telemetry and recorded incidents across the simulated server fleet.</p></div>
+        <a href="#lab" class="button primary">Open incident lab <svg class="icon"><use href="#i-arrow"/></svg></a></header>
+      <div class="overview-period"><span id="overview-range"></span><label class="inline-label">Period <select id="overview-day" aria-label="Overview period"></select></label></div>
+      <div class="metrics" id="fleet-metrics"></div>
+      <div class="overview-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h2>Incident activity</h2><p>Share of readings with an incident, by hour.</p></div><span class="legend"><i></i> Incident rate</span></div>
+          <div id="trend" class="trend" tabindex="0" role="group" aria-label="Hourly incident rate. Use the left and right arrow keys to explore."></div>
+          <div class="chart-readout" id="trend-info" aria-live="off"></div>
+        </article>
+        <article class="panel mix-panel"><div class="panel-head"><div><h2>Incident mix</h2><p>Recorded readings by incident type.</p></div></div><div id="incident-mix"></div></article>
+      </div>
+      <article class="panel quality"><div class="panel-head"><div><h2>Data preparation</h2><p>How the full source file becomes the observation table.</p></div><a class="text-link" href="#explorer">Explore readings <span aria-hidden="true">→</span></a></div><div class="quality-steps" id="data-quality"></div></article>
+    </section>
+    <section id="explorer" class="view" hidden>
+      <header class="page-head"><div><h1>Observation explorer</h1><p>Filter the cleaned readings and open any record in the incident lab.</p></div></header>
+      <article class="panel table-panel"><div class="filters" id="explorer-filters">
+        <label>Period<select id="filter-day"></select></label><label>Server<select id="filter-server"></select></label>
+        <label>Recorded condition<select id="filter-label"></select></label><label>Model split<select id="filter-split"></select></label>
+      </div><div id="records-summary" class="table-summary" role="status"></div>
+      <div class="table-scroll"><table><thead><tr><th>Timestamp (UTC)</th><th>Server</th><th>Service</th><th>CPU</th><th>Memory</th><th>Recorded condition</th><th>Model split</th><th><span class="sr-only">Open observation</span></th></tr></thead><tbody id="records-body"></tbody></table></div>
+      <div class="pagination"><button class="button secondary small" id="prev-page">← Previous</button><span id="page-info"></span><button class="button secondary small" id="next-page">Next →</button></div></article>
+    </section>
+    <section id="lab" class="view" hidden>
+      <header class="page-head"><div><h1>Incident lab</h1><p>Classify one five-minute server reading and follow the tree’s decision.</p></div></header>
+      <div class="example-strip"><label for="example-select">Load a test example</label><select id="example-select"></select><span id="example-source"></span></div>
+      <div class="lab-grid">
+        <article class="panel"><div class="panel-head"><div><h2>Telemetry inputs</h2><p>Blank fields use the training medians shown as placeholders.</p></div></div>
+          <form id="prediction-form"><div class="fields" id="fields"></div><div class="form-actions"><button class="button primary" type="submit">Classify reading <svg class="icon"><use href="#i-arrow"/></svg></button><button id="reset-reading" class="button plain" type="button">Reset reading</button></div></form>
+        </article>
+        <article class="panel result-panel" aria-live="polite" id="lab-output"></article>
+      </div>
+    </section>
+    <section id="results" class="view" hidden>
+      <header class="page-head"><div><h1>Model results</h1><p>Decision tree performance on the final two calendar dates in the dataset.</p></div></header>
+      <div id="result-metrics" class="metrics"></div>
+      <div class="results-grid">
+        <article class="panel table-panel"><div class="panel-head"><div><h2>Per-class performance</h2><p>Each class contributes equally to macro F1.</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Recorded condition</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Readings</th></tr></thead><tbody id="score-table"></tbody></table></div>
+        </article>
+        <article class="panel method-panel"><div class="panel-head"><div><h2>Evaluation design</h2><p>Current incident classification.</p></div></div><div id="method"></div></article>
+      </div>
+      <article class="panel matrix-panel"><div class="panel-head"><div><h2>Confusion matrix</h2><p>Rows show the recorded condition. Columns show the prediction.</p></div><select id="matrix-mode" aria-label="Confusion matrix display"><option value="count">Reading counts</option><option value="pct">Percent of each row</option></select></div>
+        <div class="table-scroll" id="matrix"></div><p id="matrix-detail" class="matrix-detail" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
