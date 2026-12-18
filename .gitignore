@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.trainenv/
+.env
+artifacts/*.tmp
+artifacts/signaldesk.sqlite3
+artifacts/signaldesk.sqlite3-*
